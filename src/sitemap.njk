@@ -1,0 +1,24 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+# Machine-readable sitemap. Every indexable page lists here so Google/Bing —
+# and increasingly AI answer engines that seed their crawl from sitemaps —
+# discover the full site in one fetch. Pages can opt out with `sitemap: false`
+# in their front matter (see 404 / book if you ever want them excluded).
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for page in collections.all %}
+  {%- set fm = page.data %}
+  {%- if fm.sitemap !== false and fm.eleventyExcludeFromCollections !== true and page.url and "/404" not in page.url %}
+  <url>
+    <loc>{{ site.url }}{{ page.url }}</loc>
+    {%- if page.date %}
+    <lastmod>{{ page.date | htmlDateString }}</lastmod>
+    {%- endif %}
+    <changefreq>{% if page.url == "/" %}weekly{% elif "/blog/" in page.url %}monthly{% else %}monthly{% endif %}</changefreq>
+    <priority>{% if page.url == "/" %}1.0{% elif "/blog/" in page.url and page.url != "/blog/" %}0.6{% else %}0.8{% endif %}</priority>
+  </url>
+  {%- endif %}
+{%- endfor %}
+</urlset>

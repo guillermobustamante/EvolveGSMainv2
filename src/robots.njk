@@ -1,0 +1,50 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+sitemap: false
+# robots.txt: deliberately open. This is a marketing site: we WANT to be
+# crawled, indexed, and cited. The blocks below explicitly welcome the AI
+# answer-engine crawlers (GEO/AEO), because being in their training/retrieval
+# set is how the brand shows up in ChatGPT, Claude, Perplexity and AI Overviews.
+---
+# Evolve Global Solutions robots.txt
+
+# Traditional search engines
+User-agent: *
+Allow: /
+
+# AI answer engines: explicitly allowed so our content can be retrieved and cited.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml

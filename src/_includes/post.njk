@@ -1,0 +1,29 @@
+---
+layout: base.njk
+ogType: article
+---
+
+<section class="section section--plain section--last">
+  <div class="section__body">
+    <p class="tag tag--teal">
+      <time datetime="{{ page.date | htmlDateString }}">{{ page.date | postDate }}</time>
+      {% if author %} &nbsp;/&nbsp; {{ author }}{% endif %}
+    </p>
+
+    {{ content | safe }}
+
+    {%- set match = site.people | personByName(author) %}
+    {%- set authorPerson = match.person if match else null %}
+    {% if authorPerson %}
+    <div class="note" style="margin-top: 32px">
+      <p class="note__label">Written by</p>
+      <p><strong>{{ authorPerson.name }}</strong>, {{ authorPerson.jobTitle }} at {{ site.name }}. {{ authorPerson.bio }} <a href="{{ authorPerson.sameAs[0] }}" rel="noopener">LinkedIn &rarr;</a></p>
+    </div>
+    {% endif %}
+
+    <div class="actions" style="margin-top: 32px">
+      <a class="button" href="/blog/">&larr; All posts</a>
+      <a class="button button--solid" href="/book/">Book time with us</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+layout: base.njk
+title: Blog
+eyebrow: Writing
+description: Notes on SharePoint, Microsoft 365, document management and PLM integration from Evolve Global Solutions.
+permalink: /blog/
+---
+
+<section class="section section--plain">
+  <div class="section__body">
+    <ul class="posts">
+      {% for post in collections.posts %}
+      <li>
+        <a class="post-link" href="{{ post.url }}">
+          <time datetime="{{ post.date | htmlDateString }}">{{ post.date | postDate }}</time>
+          <div>
+            <h3>{{ post.data.title }}</h3>
+            <p>{{ post.data.description }}</p>
+          </div>
+        </a>
+      </li>
+      {% else %}
+      <li>
+        <div class="post-link">
+          <time>Pending</time>
+          <div>
+            <h3>Posts land here after the crawl</h3>
+            <p>Four posts to migrate from the Wix blog (Feb 2023 – Jun 2024).</p>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

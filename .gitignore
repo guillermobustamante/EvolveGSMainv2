@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Crawler output is derived data, not source. Re-runnable with `npm run crawl`.
+# Screenshots alone would bloat the repo by tens of MB.
+extract/output/
+
+.DS_Store
+*.log
+.env

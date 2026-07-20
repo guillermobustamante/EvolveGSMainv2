@@ -1,0 +1,6 @@
+{
+  "//": "Directory data: applies to every .md file in src/blog/. Note there is deliberately NO \"tags\" key here — eleventy.config.js already builds the `posts` collection from a glob of this folder, and defining a tag with the same name would collide with it.",
+  "layout": "post.njk",
+  "eyebrow": "Blog",
+  "permalink": "/blog/{{ page.fileSlug }}/"
+}

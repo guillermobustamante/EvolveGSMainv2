@@ -1,0 +1,128 @@
+{
+  "name": "Evolve Global Solutions",
+  "shortName": "Evolve Global",
+  "tagline": "We Provide Value",
+  "url": "https://www.evolvegs.com",
+  "phone": "+1-416-560-4137",
+  "phoneHref": "tel:+14165604137",
+  "email": "hi@evolvegs.com",
+  "emailSubject": "Enquiry from evolvegs.com",
+  "_comment_booking": "Live Microsoft Bookings page (published in M365). Links out; no CSP change needed. If you ever embed it in /book/ (Option B), add outlook.office.com to frame-src in staticwebapp.config.json.",
+  "bookingUrl": "https://outlook.office.com/book/EvolveGlobalSolutions@evolvegs.ca/s/rnzw8pDLmEyrg6FjADaoQg2?ismsaljsauthenabled",
+  "social": {
+    "linkedin": "https://www.linkedin.com/in/guillermoabustamante/",
+    "twitter": "https://twitter.com/evolveglobals"
+  },
+  "_comment_nav": "Single source of truth for the header nav. NOTE: About us / Our Services / Partners are ANCHORS on the homepage, matching the live site's real IA — they were never separate pages. The old nav pointed all three at the homepage.",
+  "nav": [
+    {
+      "label": "About",
+      "url": "/#about"
+    },
+    {
+      "label": "Services",
+      "url": "/#services"
+    },
+    {
+      "label": "AI Readiness",
+      "url": "/copilot-readiness/"
+    },
+    {
+      "label": "Products",
+      "url": "/document-management/",
+      "children": [
+        {
+          "label": "ExtenView File Preview",
+          "url": "/file-preview/"
+        },
+        {
+          "label": "Document Management",
+          "url": "/document-management/"
+        },
+        {
+          "label": "PLM Integration",
+          "url": "/plm-integration/"
+        },
+        {
+          "label": "Power BI",
+          "url": "/power-bi/"
+        }
+      ]
+    },
+    {
+      "label": "Partners",
+      "url": "/#partners"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    }
+  ],
+  "_comment_footer": "Legal line. Year is rendered dynamically in footer.njk — do not hardcode.",
+  "legalName": "Evolve Global Solutions Inc",
+  "foundedYear": 2020,
+  "_comment_people": "Real named people behind the company — the core E-E-A-T signal. Referenced as a linked Person entity from Organization.founder AND from every blog post's Article.author, so search/AI engines resolve one consistent person instead of a bare string. Add more entries if other consultants start authoring content.",
+  "people": {
+    "guillermo": {
+      "name": "Guillermo Bustamante",
+      "jobTitle": "Principal Consultant",
+      "bio": "Founder and Principal Consultant at Evolve Global Solutions. Toronto-based, focused on SharePoint, Microsoft 365 and Power Platform consulting for mid-market and enterprise clients.",
+      "sameAs": ["https://www.linkedin.com/in/guillermoabustamante/"]
+    }
+  },
+  "_comment_org": "Feeds the Organization/LocalBusiness JSON-LD in _includes/schema.njk. Keep factual — this is what AI answer engines read to describe the company.",
+  "org": {
+    "description": "Boutique Microsoft 365, SharePoint and Power Platform consulting based in Toronto. We help companies leverage their technology investment, modernize the workplace, reduce security risk, and lower the cost of IT while improving business processes.",
+    "founder": "guillermo",
+    "areaServed": ["Canada", "United States"],
+    "city": "Toronto",
+    "region": "ON",
+    "country": "CA",
+    "knowsAbout": [
+      "SharePoint Online",
+      "Microsoft 365",
+      "Power Platform",
+      "Power Automate",
+      "Power Apps",
+      "Power BI",
+      "Document management",
+      "Document approval workflows",
+      "ARAS PLM integration",
+      "Cloud migration",
+      "SharePoint migration"
+    ]
+  },
+  "_comment_ogImage": "Default social share card — 1200x630 (rendered @2x = 2400x1260), brutalist brand card generated from the brand kit. Pages can override with `ogImage:` in front matter (e.g. /file-preview/ and the ExtenView post use og-extenview.png). Regenerate via the OG script if brand/messaging changes.",
+  "ogImage": "/assets/img/og-default.png",
+  "_comment_expertise": "Single source of truth for the Industries & expertise tag wall on the homepage AND the Organization `knowsAbout` in schema.njk. Keep them factual — these are the sectors and disciplines we can credibly claim. Edit here once; the page and the structured data both update.",
+  "industries": [
+    "Automotive",
+    "Manufacturing",
+    "Engineering",
+    "Real Estate",
+    "Property Management",
+    "Insurance",
+    "Education",
+    "Public Sector",
+    "Professional Services",
+    "Information Technology",
+    "Consulting"
+  ],
+  "capabilities": [
+    "Digital Transformation",
+    "Business Process Automation",
+    "Artificial Intelligence",
+    "Microsoft Technologies",
+    "SharePoint & Collaboration Platforms",
+    "Cloud Services",
+    "Enterprise Software",
+    "Product Lifecycle Management (PLM)",
+    "Project Management",
+    "Change Management",
+    "Information Architecture",
+    "Security & Identity Management",
+    "Risk Management",
+    "Regulatory Compliance",
+    "Occupational Health & Safety"
+  ]
+}

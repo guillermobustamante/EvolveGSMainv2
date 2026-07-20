@@ -1,0 +1,29 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.associations": {
+    "*.njk": "html"
+  },
+  "emmet.includeLanguages": {
+    "njk": "html"
+  },
+  "cSpell.words": [
+    "Bookings",
+    "Bustamante",
+    "eleventy",
+    "evolvegs",
+    "njk",
+    "nunjucks",
+    "Playwright",
+    "Sansation",
+    "SharePoint",
+    "SPFx",
+    "Thunderbolt",
+    "wixstatic"
+  ],
+  "search.exclude": {
+    "**/dist": true,
+    "**/extract/output": true,
+    "**/node_modules": true
+  }
+}

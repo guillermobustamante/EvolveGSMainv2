@@ -1,0 +1,22 @@
+{
+  "name": "evolvegs-web",
+  "version": "0.1.0",
+  "description": "Evolve Global Solutions website \u2014 static site (Eleventy) for Azure Static Web Apps",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "rm -rf dist",
+    "crawl": "node extract/crawl.mjs",
+    "crawl:install": "playwright install chromium",
+    "og": "node scripts/generate-og.cjs",
+    "verify": "node scripts/verify-redirects.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "playwright": "^1.49.0",
+    "turndown": "^7.2.0"
+  }
+}

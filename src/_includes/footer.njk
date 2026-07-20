@@ -1,0 +1,16 @@
+<footer class="footer">
+  <div class="shell footer__grid">
+    <div>
+      <p>&copy; {{ site.foundedYear }}&ndash;{{ currentYear }} {{ site.legalName }} &nbsp;/&nbsp; {{ site.tagline }}</p>
+    </div>
+
+    <ul class="footer__links">
+      <li><a href="{{ site.phoneHref }}">{{ site.phone }}</a></li>
+      <li><a href="mailto:{{ site.email }}?subject={{ site.emailSubject | urlencode }}">{{ site.email }}</a></li>
+      <li><a href="{{ site.social.linkedin }}" rel="noopener">LinkedIn</a></li>
+      <li><a href="{{ site.social.twitter }}" rel="noopener">Twitter</a></li>
+    </ul>
+
+    <a class="button button--invert" href="{{ site.bookingUrl }}">Book time</a>
+  </div>
+</footer>

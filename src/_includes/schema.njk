@@ -1,0 +1,187 @@
+{#- =======================================================================
+    JSON-LD structured data — the primary GEO/AEO surface.
+
+    Search engines use this for rich results (breadcrumbs, sitelinks, product
+    pricing, article cards). AI answer engines (ChatGPT, Claude, Perplexity,
+    Google AI Overviews) use it to resolve ENTITIES — who Evolve is, what it
+    sells, at what price — and to decide what to quote. Clean, connected schema
+    is the single biggest lever for being cited accurately.
+
+    Everything is data-driven from front matter + site.json, so pages opt in by
+    declaring keys — no per-page script maintenance:
+      schemaType: Product        -> Product + Offers (needs `offers`)
+      schemaType: Service        -> Service (advisory offerings without a price list)
+      ogType: article            -> Article (blog posts, automatic)
+      faq: [{q, a}, ...]         -> FAQPage (People-Also-Ask / voice answers)
+
+    E-E-A-T note: authors and the founder resolve to ONE real Person node
+    (site.people, keyed by slug) with a LinkedIn sameAs, not a bare name string.
+    A consistent, linked Person across every page is what lets AI answer engines
+    and Google treat "Guillermo Bustamante" as a verifiable author rather than
+    untrusted text.
+    ======================================================================= #}
+
+{#- Persistent entity IDs so every node points at the SAME Organization/site. #}
+{%- set orgId = site.url + "/#organization" %}
+{%- set siteId = site.url + "/#website" %}
+{%- set pageUrl = site.url + page.url %}
+{%- set founder = site.people[site.org.founder] %}
+{%- set founderId = site.url + "/#person-" + site.org.founder %}
+{#- Resolve the post's `author` front-matter string back to a linked Person
+    when it matches someone in site.people; otherwise fall back to plain text
+    so a guest author with no profile yet doesn't break the build. #}
+{%- set match = site.people | personByName(author) %}
+{%- set authorPerson = match.person if match else null %}
+{%- set authorId = (site.url + "/#person-" + match.key) if match else null %}
+
+{#- ---- Organization + WebSite (present on every page) ---- #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": {{ orgId | jsonify | safe }},
+      "name": {{ site.legalName | jsonify | safe }},
+      "alternateName": {{ site.name | jsonify | safe }},
+      "url": {{ site.url | jsonify | safe }},
+      "logo": {{ (site.url + "/assets/img/icon-512.png") | jsonify | safe }},
+      "image": {{ (site.url + site.ogImage) | jsonify | safe }},
+      "description": {{ site.org.description | jsonify | safe }},
+      "slogan": {{ site.tagline | jsonify | safe }},
+      "foundingDate": "{{ site.foundedYear }}",
+      "founder": { "@id": {{ founderId | jsonify | safe }} },
+      "email": {{ site.email | jsonify | safe }},
+      "telephone": {{ site.phone | jsonify | safe }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": {{ site.org.city | jsonify | safe }},
+        "addressRegion": {{ site.org.region | jsonify | safe }},
+        "addressCountry": {{ site.org.country | jsonify | safe }}
+      },
+      "areaServed": [
+        {%- for a in site.org.areaServed %}{{ a | jsonify | safe }}{% if not loop.last %},{% endif %}{%- endfor %}
+      ],
+      {%- set knowsAll = site.org.knowsAbout.concat(site.capabilities).concat(site.industries) %}
+      "knowsAbout": [
+        {%- for k in knowsAll %}{{ k | jsonify | safe }}{% if not loop.last %},{% endif %}{%- endfor %}
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": {{ site.email | jsonify | safe }},
+        "telephone": {{ site.phone | jsonify | safe }},
+        "areaServed": {{ site.org.areaServed | jsonify | safe }},
+        "availableLanguage": ["en", "es"]
+      },
+      "sameAs": [
+        {{ site.social.linkedin | jsonify | safe }},
+        {{ site.social.twitter | jsonify | safe }}
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ siteId | jsonify | safe }},
+      "url": {{ site.url | jsonify | safe }},
+      "name": {{ site.name | jsonify | safe }},
+      "publisher": { "@id": {{ orgId | jsonify | safe }} },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": {{ founderId | jsonify | safe }},
+      "name": {{ founder.name | jsonify | safe }},
+      "jobTitle": {{ founder.jobTitle | jsonify | safe }},
+      "description": {{ founder.bio | jsonify | safe }},
+      "worksFor": { "@id": {{ orgId | jsonify | safe }} },
+      "sameAs": {{ founder.sameAs | jsonify | safe }}
+    }
+    {%- if ogType == "article" %},
+    {
+      "@type": ["Article", "BlogPosting"],
+      "@id": "{{ pageUrl }}#article",
+      "mainEntityOfPage": {{ pageUrl | jsonify | safe }},
+      "headline": {{ title | jsonify | safe }},
+      "description": {{ description | jsonify | safe }},
+      "url": {{ pageUrl | jsonify | safe }},
+      {%- if page.date %}
+      "datePublished": "{{ page.date | isoDate }}",
+      "dateModified": "{{ page.date | isoDate }}",
+      {%- endif %}
+      {%- if authorPerson %}
+      "author": { "@id": {{ authorId | jsonify | safe }} },
+      {%- else %}
+      "author": { "@type": "Person", "name": {{ (author or founder.name) | jsonify | safe }} },
+      {%- endif %}
+      "publisher": { "@id": {{ orgId | jsonify | safe }} },
+      "image": {{ (site.url + site.ogImage) | jsonify | safe }}
+      {%- if video %},
+      "video": {
+        "@type": "VideoObject",
+        "name": {{ title | jsonify | safe }},
+        "description": {{ description | jsonify | safe }},
+        "thumbnailUrl": "https://i.ytimg.com/vi/{{ video }}/hqdefault.jpg",
+        {%- if page.date %}"uploadDate": "{{ page.date | isoDate }}",{% endif %}
+        "embedUrl": "https://www.youtube-nocookie.com/embed/{{ video }}",
+        "contentUrl": "https://www.youtube.com/watch?v={{ video }}"
+      }
+      {%- endif %}
+    }
+    {%- endif %}
+    {%- if schemaType == "Product" %},
+    {
+      "@type": ["Product", "SoftwareApplication"],
+      "@id": "{{ pageUrl }}#product",
+      "name": {{ (productName or title) | jsonify | safe }},
+      "description": {{ description | jsonify | safe }},
+      "url": {{ pageUrl | jsonify | safe }},
+      "brand": { "@id": {{ orgId | jsonify | safe }} },
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": {{ (operatingSystem or "SharePoint Online, Microsoft 365") | jsonify | safe }}
+      {%- if offers %},
+      "offers": [
+        {%- for o in offers %}
+        {
+          "@type": "Offer",
+          "name": {{ o.name | jsonify | safe }},
+          "price": "{{ o.price }}",
+          "priceCurrency": {{ (o.currency or "CAD") | jsonify | safe }},
+          "availability": "https://schema.org/InStock",
+          "url": {{ pageUrl | jsonify | safe }}
+          {%- if o.billing %}, "description": {{ o.billing | jsonify | safe }}{% endif %}
+        }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+      {%- endif %}
+    }
+    {%- endif %}
+    {%- if schemaType == "Service" %},
+    {
+      "@type": "Service",
+      "@id": "{{ pageUrl }}#service",
+      "name": {{ (serviceName or title) | jsonify | safe }},
+      "description": {{ description | jsonify | safe }},
+      "url": {{ pageUrl | jsonify | safe }},
+      "provider": { "@id": {{ orgId | jsonify | safe }} },
+      "areaServed": {{ site.org.areaServed | jsonify | safe }},
+      "serviceType": {{ (serviceType or title) | jsonify | safe }}
+    }
+    {%- endif %}
+    {%- if faq %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ pageUrl }}#faq",
+      "mainEntity": [
+        {%- for item in faq %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | jsonify | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify | safe }} }
+        }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>

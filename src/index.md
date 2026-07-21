@@ -72,18 +72,16 @@ faq:
     <h2>Our services</h2>
 
     <h3>SharePoint and Modern Workplace</h3>
-    <p>SharePoint and Modern Workplace can help your organization achieve greater productivity and collaboration while also reducing costs, staying ahead of the competition and achieving your business goals.</p>
-    <p>SharePoint is a powerful collaboration tool that allows your team to store, share and collaborate on documents from anywhere in the world. With SharePoint you can create custom workflows and automate business processes to streamline your operations and improve efficiency.</p>
-    <p>Modern Workplace is a comprehensive suite of tools that includes SharePoint as well as other Microsoft 365 apps such as Teams, OneDrive and more. With Modern Workplace you can empower your employees to work together securely from anywhere in the world, on any device.</p>
+    <p>Migrations, information architecture, governance and adoption, so SharePoint and the rest of Microsoft 365 actually get used instead of worked around. <a href="/sharepoint-modern-workplace/">See how we approach it &rarr;</a></p>
 
     <h3>Workflow and Modern Apps</h3>
     <p>Whether you're looking to streamline your workflows or create modern apps that empower your employees, our team works closely with you to understand your unique needs and develop a customized plan that includes workflow automation and modern app development.</p>
 
     <h3>Outsource the right way</h3>
-    <p>With our nearshore IT services you can enjoy all the benefits of outsourcing while still working in the same time zone, with geographical proximity and cultural alignment, and still getting the benefits of reducing expensive labour costs.</p>
+    <p>Senior Microsoft-focused consultants embedded in your delivery team, same time zone, not a generic nearshore resource. <a href="/outsource-the-right-way/">See how embedded delivery works &rarr;</a></p>
 
     <h3>Business Intelligence</h3>
-    <p>Business Intelligence is an essential tool for any organization looking to make data-driven decisions and gain a competitive edge. BI tools can help businesses of all sizes harness the power of their data and turn it into actionable insights. We design our products to be user-friendly and accessible to everyone in your organization, regardless of technical expertise.</p>
+    <p>Real-time and historical reporting that's usable by everyone in your organization, not just the people who can write a query. <a href="/power-bi/">See our Power BI services &rarr;</a></p>
   </div>
 </section>
 

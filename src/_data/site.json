@@ -28,9 +28,13 @@
       "url": "/copilot-readiness/"
     },
     {
-      "label": "Products",
+      "label": "Solutions",
       "url": "/document-management/",
       "children": [
+        {
+          "label": "SharePoint & Modern Workplace",
+          "url": "/sharepoint-modern-workplace/"
+        },
         {
           "label": "ExtenView File Preview",
           "url": "/file-preview/"
@@ -46,6 +50,10 @@
         {
           "label": "Power BI",
           "url": "/power-bi/"
+        },
+        {
+          "label": "Outsource the Right Way",
+          "url": "/outsource-the-right-way/"
         }
       ]
     },

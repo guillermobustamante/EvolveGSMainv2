@@ -59,15 +59,16 @@ for (const rule of rules) {
   }
 }
 
-// Every page should also actually exist.
+// Every page should also actually exist. About/Services/Partners are
+// homepage anchors, not standalone pages (see the redirect rules above for
+// /about-us, /what-we-do, /partners), so they're deliberately not listed here.
 const pages = [
   "/",
-  "/what-we-do/",
   "/document-management/",
   "/plm-integration/",
   "/power-bi/",
-  "/partners/",
-  "/about/",
+  "/file-preview/",
+  "/copilot-readiness/",
   "/blog/",
   "/book/",
 ];

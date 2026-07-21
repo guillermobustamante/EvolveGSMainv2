@@ -2,6 +2,12 @@ export default function (eleventyConfig) {
   // Copy assets straight through to dist/ (css, img, fonts)
   eleventyConfig.addPassthroughCopy("src/assets");
 
+  // Azure Static Web Apps reads staticwebapp.config.json from the root of the
+  // DEPLOYED app content (dist/), not the repo root. Without this, Azure has
+  // no routing rules, no CSP headers, and no custom 404 — every redirect and
+  // every unmatched path falls through to Azure's bare default 404.
+  eleventyConfig.addPassthroughCopy("staticwebapp.config.json");
+
   // Rebuild the browser when CSS changes, without a full restart
   eleventyConfig.addWatchTarget("src/assets/css/");
 

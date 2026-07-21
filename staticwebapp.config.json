@@ -1,6 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/staticwebapp.config.json",
-  "//": "Wix -> Azure redirect map. Every old URL must land somewhere or you lose the inbound links and search equity attached to it. 301 = permanent, which is what tells Google to move the ranking across. Verify each one after deploy with: curl -I https://www.evolvegs.com/general-1",
   "routes": [
     {
       "route": "/general-1",
@@ -20,11 +19,9 @@
     {
       "route": "/about-us",
       "redirect": "/#about",
-      "statusCode": 301,
-      "//": "About us was a homepage anchor on Wix, not a page. Kept as a belt-and-braces 301 in case the URL was ever published."
+      "statusCode": 301
     },
     {
-      "//": "/what-we-do returned an empty body on the live site (orphan page). Sent to the services section rather than 404.",
       "route": "/what-we-do",
       "redirect": "/#services",
       "statusCode": 301
@@ -35,7 +32,6 @@
       "statusCode": 301
     },
     {
-      "//": "Members area is gone — the login existed to gate booking. Send both the gate and the gated gallery to the thing they were standing in for.",
       "route": "/video-gallery",
       "redirect": "/book/",
       "statusCode": 301
@@ -51,7 +47,6 @@
       "statusCode": 301
     },
     {
-      "//": "Wix blog posts live at /post/<slug>. Enumerated explicitly rather than wildcarded: Azure SWA's wildcard substitution into a redirect target is not something to gamble your search equity on, and a rewrite would leave the same post live at two URLs (duplicate content). Four posts, four rules, zero ambiguity. Keep the slugs identical when porting and these keep working. Add a line here for every new post migrated.",
       "route": "/post/evolvegs-integrating-your-document-management-system-with-your-plm",
       "redirect": "/blog/evolvegs-integrating-your-document-management-system-with-your-plm/",
       "statusCode": 301
@@ -72,29 +67,24 @@
       "statusCode": 301
     },
     {
-      "//": "Safety net: any /post/ URL not listed above (an unpublished draft, a post the crawl missed) lands on the blog index instead of a 404.",
       "route": "/post/*",
       "redirect": "/blog/",
       "statusCode": 301
     },
     {
-      "//": "Wix internals that will 404 noisily otherwise.",
       "route": "/_partials/*",
       "redirect": "/",
       "statusCode": 301
     },
     {
-      "//": "Fonts never change filename here (no content hashing), but they never change content either once shipped — safe to cache hard for a year.",
       "route": "/assets/fonts/*",
       "headers": { "Cache-Control": "public, max-age=31536000, immutable" }
     },
     {
-      "//": "Images (logos, OG cards, icons) change occasionally. A week balances repeat-visit speed against a stale asset lingering too long.",
       "route": "/assets/img/*",
       "headers": { "Cache-Control": "public, max-age=604800" }
     },
     {
-      "//": "CSS has no content hash and is still actively iterated on — keep this short so a deploy is visible to returning visitors within the hour, not a year.",
       "route": "/assets/css/*",
       "headers": { "Cache-Control": "public, max-age=3600" }
     }
@@ -111,7 +101,6 @@
     }
   },
   "globalHeaders": {
-    "//": "No forms, no tracking, no third-party JS — so the CSP can be genuinely strict. wixstatic.com dropped: partner logos are downloaded and served locally now. If you later embed the Bookings iframe on /book/, you must add: frame-src https://outlook.office365.com https://outlook.office.com",
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data: https://i.ytimg.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",

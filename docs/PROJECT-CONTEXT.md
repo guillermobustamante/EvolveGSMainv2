@@ -196,6 +196,39 @@ full pricing table**, all four blog posts.
 | **CSP breaks if analytics added** | The strict CSP in `staticwebapp.config.json` is only possible because there's no third-party JS. |
 | **Embedding Bookings needs a CSP change** | Add `frame-src https://outlook.office365.com https://outlook.office.com`. |
 
+### ⚠️ `staticwebapp.config.json` has no comments — don't add `"//"` keys
+
+Hit during first deploy (2026-07-20): the file had `"//": "..."` comment keys scattered
+through it, including one inside `globalHeaders`. Azure sends every key in
+`globalHeaders` as a literal HTTP response header on *every* response — `//` isn't a
+legal HTTP header name (RFC 7230), so response construction failed **site-wide**,
+including the homepage, as a 502. JSON has no comment syntax; don't fake one with a
+`"//"` key anywhere in this file. Document rule rationale here instead:
+
+- **Wix → Azure redirect map** (`/general-1`, `/blank-3`, `/approvals`, `/about-us`,
+  `/what-we-do`, `/partners`, `/video-gallery`, `/account/*`, `/profile/*`, `/post/*`):
+  every old URL must land somewhere or the inbound links and search equity attached to
+  it are lost. 301 = permanent, which is what tells Google to move the ranking across.
+  `/about-us`, `/what-we-do`, `/partners` were homepage anchors on Wix, not pages —
+  kept as belt-and-braces redirects in case the URL was ever published anywhere.
+  `/what-we-do` itself returned an empty body on the live site (orphan page), sent to
+  `/#services` rather than 404. `/video-gallery` was the members-gated area; the login
+  existed only to gate booking, so both the gate and the gallery redirect to `/book/`.
+- **`/post/<slug>` redirects are enumerated explicitly, not wildcarded**: Azure SWA's
+  wildcard substitution into a redirect target isn't something to gamble search equity
+  on, and a rewrite would leave the same post live at two URLs (duplicate content).
+  `/post/*` is a safety net for any URL not explicitly listed (an unpublished draft, a
+  post the crawl missed) — it lands on the blog index instead of a 404. Add a line for
+  every new post migrated from Wix (new posts written after cutover don't need one).
+- **`/assets/fonts/*` cached a year, immutable**: filenames never change and neither
+  does content once shipped.
+- **`/assets/img/*` cached a week**: images (logos, OG cards, icons) change
+  occasionally; a week balances repeat-visit speed against a stale asset lingering.
+- **`/assets/css/*` cached an hour only**: no content hashing yet and still actively
+  iterated on — a short cache keeps a deploy visible to returning visitors same-day.
+- **CSP has no `static.wixstatic.com`**: partner logos are downloaded and served
+  locally now, so that origin was dropped from `img-src`.
+
 ---
 
 ## 9. Cutover runbook

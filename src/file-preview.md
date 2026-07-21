@@ -60,6 +60,11 @@ faq:
     <h2>The files Microsoft 365 leaves on the table</h2>
     <p>Your teams already keep everything in SharePoint, but SharePoint can't open the files that matter most to process, architecture, engineering and construction work. A process diagram, an architecture model, a building model, a CAD part: today that means downloading the file and launching a specialist desktop app, asking a licensed colleague to open it for you, or not looking at all.</p>
     <p>ExtenView closes that gap without trying to replace the specialist tools you already have. Most alternatives cover one format and pull people out of SharePoint to use them. ExtenView is a multi-format access layer that keeps process, architecture, BIM and mechanical-model review inside the document library that already governs permissions and version history.</p>
+
+    <div class="note note--warning">
+      <p class="note__label">Video pending</p>
+      <p>A silent, 10 to 20 second looping clip belongs here: a file SharePoint can't preview, then the same file opening live in ExtenView. Full shot list and the exact markup to drop in once it exists: <code>docs/EvolveMarketing/extenview-demo-video-brief.md</code>.</p>
+    </div>
   </div>
 </section>
 
@@ -170,6 +175,12 @@ faq:
 
     <h3>Want a walkthrough, or need to check a file type?</h3>
     <p>We're rolling ExtenView out on Microsoft Marketplace. Book a call for a live demo against your own libraries, or email us to ask whether a specific file type is supported.</p>
+
+    <div class="note note--warning">
+      <p class="note__label">Video pending</p>
+      <p>A ~2-minute narrated walkthrough belongs here as a "Watch the demo" button, hosted on YouTube and embedded the same way the blog posts already embed video. Full brief: <code>docs/EvolveMarketing/extenview-demo-video-brief.md</code>.</p>
+    </div>
+
     <div class="actions">
       <a class="button button--solid" href="/book/">Book a demo</a>
       <a class="button" href="mailto:{{ site.email }}?subject=ExtenView%20for%20SharePoint%2C%20early%20look">{{ site.email }}</a>

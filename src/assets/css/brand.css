@@ -941,6 +941,20 @@ td:first-child {
 }
 
 /* -------------------------------------------------------------------------
+   Demo loop — silent autoplay/loop product clips (e.g. /file-preview/).
+   Unused until a page actually embeds a <video class="demo-loop">; see
+   docs/EvolveMarketing/extenview-demo-video-brief.md for the markup and the
+   prefers-reduced-motion pause script that must ship alongside it.
+   ------------------------------------------------------------------------- */
+.demo-loop {
+  display: block;
+  width: 100%;
+  border: var(--rule-heavy);
+  margin: 22px 0;
+  background: var(--paper-alt);
+}
+
+/* -------------------------------------------------------------------------
    Footer
    ------------------------------------------------------------------------- */
 .footer {

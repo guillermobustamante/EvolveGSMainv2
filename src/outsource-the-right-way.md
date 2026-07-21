@@ -2,12 +2,12 @@
 layout: base.njk
 title: Outsource the Right Way
 heroTitle: "Outsource<br><em>the right way.</em>"
-metaTitle: Nearshore Staff Augmentation for Microsoft 365 & SharePoint | Evolve Global Solutions
-description: "Senior Microsoft-focused consultants embedded in your delivery team, same time zone, for SharePoint, Power Platform, Copilot and AI initiatives. Flexible capacity without the long hiring cycle."
-lead: "Senior consultants who work inside your delivery rhythm, not outside of it. Same time zone, same tools, same project cadence, with the SharePoint, Power Platform, Copilot and AI expertise to actually move initiatives forward."
+metaTitle: Nearshore Staff Augmentation & Custom Microsoft 365 Development | Evolve Global Solutions
+description: "Senior Microsoft-focused consultants embedded in your delivery team, same time zone, for SharePoint, Power Platform, Copilot, AI and custom development. Flexible capacity without the long hiring cycle."
+lead: "Senior consultants who work inside your delivery rhythm, not outside of it. Same time zone, same tools, same project cadence, with the SharePoint, Power Platform, Copilot and AI expertise to move initiatives forward, including custom development when off-the-shelf configuration isn't enough."
 schemaType: Service
-serviceName: Nearshore Staff Augmentation & Embedded Delivery
-serviceType: Nearshore IT staff augmentation and embedded Microsoft delivery support
+serviceName: Nearshore Staff Augmentation, Embedded Delivery & Custom Development
+serviceType: Nearshore IT staff augmentation, embedded Microsoft delivery support and custom Microsoft 365 development
 spec:
   - value: Embedded consultants
     note: join your team, tools & cadence
@@ -30,13 +30,17 @@ faq:
     a: Faster than a hiring cycle. Tell us the skill gap and the timeline and we'll scope who is available and how quickly they can ramp up, without the months a permanent hire usually takes.
   - q: Can we scale down again once a project peak is over?
     a: Yes. That flexibility is the point, add the right skills when a project needs them, without permanently increasing headcount, and scale back down once the peak has passed.
+  - q: Do you build custom applications, or only configure existing Microsoft tools?
+    a: "Both, and we default to configuration first. Power Platform and out-of-the-box Microsoft 365 covers most needs faster and cheaper than a custom build. When it doesn't, meaning the requirement genuinely sits outside what low-code can do, we build with SharePoint Framework, Azure and custom APIs. ExtenView, our own SharePoint file-viewer product, is engineered exactly that way."
+  - q: What does "custom development" mean in 2026 versus a traditional custom software project?
+    a: "Narrower in scope and faster to ship. Modern engineering practice, AI-accelerated tooling and reusable Microsoft 365 platform primitives, Graph API, SharePoint Framework, Power Platform connectors, mean a custom build today is weeks of focused work, not a year-long bespoke rebuild. We scope tightly around the specific gap Power Platform can't close, not a full custom rebuild of something Microsoft already ships."
 ---
 
 <section class="section section--plain">
   <div class="section__body">
     <h2>Not a staffing vendor. A delivery partner.</h2>
     <p>Generic nearshore outsourcing sells you a resource and hopes it fits. That's not what moves a Microsoft 365, SharePoint, Power Platform or Copilot initiative forward, and it's not how we work. Our consultants work inside your delivery rhythm, not outside of it: your meetings, your tools, your governance, your roadmap.</p>
-    <p>The value isn't just capacity, it's seniority. Business analysts, solution architects, project managers, QA and documentation specialists who understand Microsoft cloud platforms, information architecture and change management, not junior resources learning on your project.</p>
+    <p>The value isn't just capacity, it's seniority. Business analysts, solution architects, project managers, QA, documentation specialists, and engineers who build custom solutions when Power Platform's low-code ceiling isn't enough, not junior resources learning on your project.</p>
   </div>
 </section>
 
@@ -67,7 +71,7 @@ faq:
 <section class="section section--plain section--band section--dark">
   <div class="section__body">
     <h2>Where we add capacity</h2>
-    <div class="cards" style="--card-cols: 4">
+    <div class="cards" style="--card-cols: 5">
       <div class="card">
         <h3>Microsoft 365 &amp; SharePoint</h3>
         <p>Migrations, information architecture, governance and modernization delivery.</p>
@@ -75,6 +79,10 @@ faq:
       <div class="card">
         <h3>Power Platform &amp; Copilot</h3>
         <p>Power Automate, Power Apps builds and Copilot adoption support.</p>
+      </div>
+      <div class="card">
+        <h3>Custom development</h3>
+        <p>When low-code hits its ceiling, we build: SharePoint Framework, Azure and custom APIs, the same engineering behind our own <a href="/file-preview/">ExtenView</a> product, not just configuration of someone else's template.</p>
       </div>
       <div class="card">
         <h3>AI &amp; automation</h3>

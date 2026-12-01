@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
 export default function (eleventyConfig) {
   // Copy assets straight through to dist/ (css, img, fonts)
   eleventyConfig.addPassthroughCopy("src/assets");
@@ -10,6 +13,10 @@ export default function (eleventyConfig) {
 
   // Rebuild the browser when CSS changes, without a full restart
   eleventyConfig.addWatchTarget("src/assets/css/");
+  eleventyConfig.addFilter("versionedAsset", (url) => {
+    const bytes = readFileSync(new URL(`./src${url}`, import.meta.url));
+    return `${url}?v=${createHash("sha256").update(bytes).digest("hex").slice(0, 12)}`;
+  });
 
   // Footer copyright year — computed at build time so it never goes stale
   eleventyConfig.addGlobalData("currentYear", () => new Date().getFullYear());

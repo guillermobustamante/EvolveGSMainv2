@@ -38,12 +38,13 @@
       film.pause();
       return;
     }
-    const format = film.canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
+    const format = film.canPlayType('video/mp4; codecs="avc1.64001f"') ? 'mp4' : 'webm';
     const src = `${film.dataset.film}${phone.matches ? '-portrait' : ''}.${format}`;
     if (film.getAttribute('src') !== src) {
-      film.hidden = true;
+      film.poster = frame.querySelector('img').currentSrc;
       film.src = src;
     }
+    film.hidden = false;
     button.hidden = false;
     if (userPaused) {
       film.pause();
@@ -62,9 +63,6 @@
     }
   }
 
-  film.addEventListener('playing', () => {
-    film.hidden = false;
-  });
   film.addEventListener('play', syncControl);
   film.addEventListener('pause', syncControl);
   film.addEventListener('error', () => {

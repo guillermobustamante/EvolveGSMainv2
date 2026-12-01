@@ -36,7 +36,7 @@ forever, minus the editor that made it tolerable.
 | **Bookings: link out, not embed (initially)** | The iframe carries Microsoft's styling and won't match. Option B (embed) is commented in `src/book.md`. |
 | **Port copy as-is, minus the cut list** | User's call. See §7. |
 | **About / Services / Partners = homepage anchors** | **Matches the live site.** The Wix nav pointed all three at the homepage; they were never separate pages. Nav uses `/#about`, `/#services`, `/#partners`. |
-| **No Wix stock photography carried over** | Modern Desk, Collaborating, Augmented Reality, Daytrading bitcoins — all generic Wix stock. The design is type-driven. Partner logos are the only images worth keeping. |
+| **No Wix stock photography carried over** | The site is type-driven. The homepage film is an original illustration, not footage of an Evolve facility or client. |
 | **Blog: 4 posts as static markdown** | No CMS for four posts. |
 | **Blog redirects: explicit 301s, not a wildcard** | A rewrite leaves each post live at two URLs (duplicate content), and Azure SWA's wildcard substitution into a redirect target is undocumented. Four posts, four rules. |
 | **Design: brutalist / minimalist** | User brief, carried from the approved File Preview setup guide. |
@@ -136,6 +136,16 @@ They live in `src/_data/site.json`. Change the phone number once → all pages.
 corners. Teal (`#007FA6`) is the *only* accent — headings, rules, interactive
 states. Cyan (`#36C9E8`) for rare highlights. White space does part of the
 branding work (brand kit §6).
+
+The homepage opens with a silent, self-hosted film below the sticky navigation.
+The desktop cut uses the approved 25-second v2 edit at its native 720p. Phones
+use a 12-second portrait edit (receiving, inspection, mountain road). Reduced
+motion and data saving use stills instead. The headline and booking links
+remain below the film. Bump the filename version when replacing cached media.
+On mouse movement over the film, teal strokes with occasional cyan accents
+trail the pointer, settle into the standalone Evolve icon, then fade. The
+transparent overlay is omitted on touch and for reduced motion; the v2
+footage itself is unchanged.
 
 Tokens come from `evolve_brand_kit.docx` §3. One deviation: `--ink` is `#1C1C1C`
 not the kit's `#222222` — imperceptible, clears WCAG AAA at body sizes.

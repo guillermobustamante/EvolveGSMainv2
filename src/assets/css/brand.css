@@ -98,6 +98,11 @@
   /* Layout */
   --max: 1180px;
   --gutter: 40px;
+
+  /* Height of the sticky .topbar: the taller of the logo (250x61, capped at
+     52vw) and the 44px menu toggle, plus 28px padding and the 3px rule. Anchor
+     jumps are offset by this. Update it if the logo or topbar padding change. */
+  --topbar-h: calc(max(min(250px, 52vw) * 0.244, 44px) + 31px);
 }
 
 /* -------------------------------------------------------------------------
@@ -109,6 +114,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor targets stop below the sticky .topbar. The 3px overlap tucks a
+     section's top rule under the topbar's, so the two don't double up. */
+  scroll-padding-top: calc(var(--topbar-h) - 3px);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -129,8 +137,9 @@ body {
   font: 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
   /* Guards the 100vw overshoot from full-bleed section bands (.section--band)
-     so they never introduce a horizontal scrollbar. No sticky elements rely on
-     the body being the scroll container, so this is safe. */
+     so they never introduce a horizontal scrollbar. This propagates to the
+     viewport, so the sticky .topbar still works. Do NOT set overflow on <html>
+     as well: body would then become its own scroll container and break it. */
   overflow-x: hidden;
 }
 
@@ -279,6 +288,10 @@ code {
    Header + nav
    ------------------------------------------------------------------------- */
 .topbar {
+  /* Stays pinned while the page scrolls. Sits below .skip-link (z-index 20). */
+  position: sticky;
+  top: 0;
+  z-index: 15;
   border-bottom: var(--rule-heavy);
   background: var(--paper);
 }
@@ -491,6 +504,47 @@ code {
 /* -------------------------------------------------------------------------
    Hero
    ------------------------------------------------------------------------- */
+.hero-film { margin: 0; }
+.hero-film__frame {
+  position: relative;
+  overflow: clip;
+  height: calc(100vh - var(--topbar-h));
+  height: calc(100dvh - var(--topbar-h));
+  background: var(--ink);
+}
+.hero-film__frame img,
+.hero-film__frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-film__toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.hero-film__toggle svg { display: block; margin: auto; }
+.hero-film__toggle:focus-visible { outline: 3px solid var(--teal); outline-offset: -5px; }
+.hero-film__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-film figcaption { padding-block: .5rem; font-size: .875rem; }
+@media print { .hero-film { display: none; } }
+
 .hero {
   border-bottom: var(--rule-heavy);
   padding: 56px 0 0;
@@ -1059,6 +1113,12 @@ main {
     gap: 0;
     border-top: var(--rule-heavy);
     background: var(--paper);
+    /* The topbar is sticky, so an open menu taller than the screen must scroll
+       on its own. 100% is the topbar's height (its containing block). */
+    max-height: calc(100vh - 100% - 3px);
+    max-height: calc(100dvh - 100% - 3px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .nav__list[data-open="true"] {
     display: flex;
@@ -1079,9 +1139,6 @@ main {
   }
   .nav__panel a {
     padding-left: 36px;
-  }
-  .topbar {
-    position: relative;
   }
 }
 
@@ -1134,6 +1191,9 @@ main {
   .footer .button,
   .skip-link {
     display: none;
+  }
+  .topbar {
+    position: static;
   }
   .footer {
     background: none;

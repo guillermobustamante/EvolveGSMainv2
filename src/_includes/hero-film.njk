@@ -1,0 +1,21 @@
+{% set filmPath = "/assets/video/" + heroFilm %}
+<figure class="hero-film">
+  <div class="hero-film__frame">
+    <picture>
+      <source media="(max-width: 620px) and (prefers-reduced-motion: reduce)" srcset="{{ filmPath }}-portrait-still.jpg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ filmPath }}-still.jpg">
+      <source media="(max-width: 620px)" srcset="{{ filmPath }}-portrait-poster.jpg">
+      <img src="{{ filmPath }}-poster.jpg" alt="An illustrated journey from an automated electric vehicle plant to a mountain pass." fetchpriority="high">
+    </picture>
+    <video muted playsinline loop preload="none" aria-hidden="true" hidden data-film="{{ filmPath }}"></video>
+    <canvas class="hero-film__particles" aria-hidden="true" hidden></canvas>
+    <button class="hero-film__toggle" type="button" aria-label="Play film" title="Play film" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+        <path d="M7 4v16l13-8z"/>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="shell">An illustrative film by Evolve Global Solutions.</figcaption>
+</figure>
+<script src="/assets/js/hero-film.js" defer></script>
+<script src="/assets/js/film-particles.js" defer></script>

@@ -1,0 +1,164 @@
+---
+layout: base.njk
+metaTitle: PII redaction | Evolve Global
+ogTitle: PII redaction
+description: Internal tool. Upload a document and download a copy with personal information masked.
+permalink: /solutions/pii/
+robots: noindex, nofollow
+sitemap: false
+eleventyExcludeFromCollections: true
+---
+<link rel="stylesheet" href="/assets/css/solutions.css">
+
+<section class="section section--plain">
+  <div class="section__body">
+    <p class="tag tag--teal">Solutions</p>
+    <h1>PII redaction</h1>
+    <p>Upload a Word, PDF or text file. Names, emails, phone numbers, addresses and ID numbers are masked, and the clean copy appears below for download.</p>
+    <p class="signed-in" id="signed-in" hidden></p>
+
+    <div class="upload">
+      <label for="file">Document (.docx, .pdf or .txt, up to 10 MB)</label>
+      <input type="file" id="file" accept=".docx,.pdf,.txt">
+      <fieldset>
+        <legend>Masking style</legend>
+        <label class="choice"><input type="radio" name="policy" value="characterMask" checked> Stars <code>Jane Doe &rarr; ********1</code></label>
+        <label class="choice"><input type="radio" name="policy" value="entityMask"> Labels <code>Jane Doe &rarr; PER1</code></label>
+      </fieldset>
+      <div><button type="button" class="button button--solid" id="upload">Upload</button></div>
+      <p class="status-msg" id="message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--plain section--last">
+  <div class="section__body">
+    <h2>Your files</h2>
+    <div class="table-scroll">
+      <table class="files">
+        <thead><tr><th scope="col">File</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+        <tbody id="files"><tr><td colspan="3">Loading&hellip;</td></tr></tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p class="note__label">Before you share</p>
+      <p>Read the redacted copy first. Detection is automated and can miss unusual names. Files are deleted after 7 days.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var MAX_BYTES = 10 * 1024 * 1024;
+    var fileInput = document.getElementById('file');
+    var uploadButton = document.getElementById('upload');
+    var message = document.getElementById('message');
+    var tbody = document.getElementById('files');
+    var pollTimer = null;
+
+    function say(text, kind) {
+      message.textContent = text;
+      message.setAttribute('data-kind', kind || '');
+    }
+
+    function api(path, options) {
+      options = options || {};
+      options.credentials = 'same-origin';
+      options.cache = 'no-store';
+      options.redirect = 'manual';
+      return fetch(path, options).then(function (res) {
+        if (res.type === 'opaqueredirect' || res.status === 401) {
+          throw new Error('Your session expired. Reload the page to sign in again.');
+        }
+        return res.json().catch(function () { return {}; }).then(function (body) {
+          if (!res.ok) throw new Error(body.error || 'Something went wrong (' + res.status + ').');
+          return body;
+        });
+      });
+    }
+
+    function cell(row, text, className) {
+      var td = document.createElement('td');
+      if (text) td.textContent = text;
+      if (className) td.className = className;
+      row.appendChild(td);
+      return td;
+    }
+
+    function messageRow(text) {
+      tbody.textContent = '';
+      var row = document.createElement('tr');
+      cell(row, text).colSpan = 3;
+      tbody.appendChild(row);
+    }
+
+    function render(files) {
+      if (!files.length) return messageRow('No files yet.');
+      tbody.textContent = '';
+      var labels = { processing: 'Processing\u2026', ready: 'Ready', failed: 'Failed. Try again or contact support.' };
+      files.forEach(function (f) {
+        var row = document.createElement('tr');
+        cell(row, f.name);
+        cell(row, labels[f.status] || f.status, 'file-status--' + f.status);
+        var action = cell(row, '');
+        if (f.status === 'ready') {
+          var link = document.createElement('a');
+          link.className = 'button';
+          link.href = '/api/pii/download?id=' + encodeURIComponent(f.id);
+          link.textContent = 'Download';
+          action.appendChild(link);
+        }
+        tbody.appendChild(row);
+      });
+    }
+
+    function refresh() {
+      clearTimeout(pollTimer);
+      return api('/api/pii/files').then(function (files) {
+        render(files);
+        if (files.some(function (f) { return f.status === 'processing'; })) {
+          pollTimer = setTimeout(refresh, 10000);
+        }
+      }).catch(function (err) {
+        messageRow(err.message);
+      });
+    }
+
+    uploadButton.addEventListener('click', function () {
+      var file = fileInput.files[0];
+      if (!file) return say('Choose a file first.', 'error');
+      if (!/\.(docx|pdf|txt)$/i.test(file.name)) return say('Upload a .docx, .pdf or .txt file.', 'error');
+      if (file.size > MAX_BYTES) return say('Files must be 10 MB or smaller.', 'error');
+      var policy = document.querySelector('input[name="policy"]:checked').value;
+      uploadButton.disabled = true;
+      say('Uploading ' + file.name + '\u2026');
+      api('/api/pii/upload?name=' + encodeURIComponent(file.name) + '&policy=' + policy, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: file
+      }).then(function () {
+        say('Uploaded. Processing usually takes under a minute.');
+        fileInput.value = '';
+        return refresh();
+      }).catch(function (err) {
+        say(err.message, 'error');
+      }).then(function () {
+        uploadButton.disabled = false;
+      });
+    });
+
+    fetch('/.auth/me', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (me) {
+      var p = me && me.clientPrincipal;
+      if (!p) return;
+      var el = document.getElementById('signed-in');
+      el.textContent = 'Signed in as ' + p.userDetails + '. ';
+      var out = document.createElement('a');
+      out.href = '/.auth/logout?post_logout_redirect_uri=/';
+      out.textContent = 'Sign out';
+      el.appendChild(out);
+      el.hidden = false;
+    }).catch(function () {});
+
+    refresh();
+  })();
+</script>

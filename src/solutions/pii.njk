@@ -10,14 +10,16 @@ eleventyExcludeFromCollections: true
 ---
 <link rel="stylesheet" href="/assets/css/solutions.css">
 
-<section class="section section--plain">
+<section class="section section--plain section--last">
   <div class="section__body">
     <p class="tag tag--teal">Solutions</p>
-    <h1>PII redaction</h1>
-    <p>Upload a Word, PDF or text file. Names, emails, phone numbers, addresses and ID numbers are masked, and the clean copy appears below for download.</p>
+    <h1 class="pii-title">PII redaction</h1>
+    <p>Upload a Word, PDF or text file. Names, emails, phone numbers, addresses and ID numbers are masked, and the clean copy appears in your files for download.</p>
     <p class="signed-in" id="signed-in" hidden></p>
 
+    <div class="pii-grid">
     <div class="upload">
+      <h2>Upload</h2>
       <label for="file">Document (.docx, .pdf or .txt, up to 10 MB)</label>
       <input type="file" id="file" accept=".docx,.pdf,.txt">
       <fieldset>
@@ -28,11 +30,8 @@ eleventyExcludeFromCollections: true
       <div><button type="button" class="button button--solid" id="upload">Upload</button></div>
       <p class="status-msg" id="message" role="status" aria-live="polite"></p>
     </div>
-  </div>
-</section>
 
-<section class="section section--plain section--last">
-  <div class="section__body">
+    <div class="pii-files">
     <h2>Your files</h2>
     <div class="table-scroll">
       <table class="files">
@@ -43,6 +42,8 @@ eleventyExcludeFromCollections: true
     <div class="note">
       <p class="note__label">Before you share</p>
       <p>Read the redacted copy first. Detection is automated and can miss unusual names. Files are deleted after 7 days.</p>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -120,7 +121,8 @@ eleventyExcludeFromCollections: true
           pollTimer = setTimeout(refresh, 10000);
         }
       }).catch(function (err) {
-        messageRow(err.message);
+        messageRow(err.message + ' Retrying\u2026');
+        pollTimer = setTimeout(refresh, 15000);
       });
     }
 

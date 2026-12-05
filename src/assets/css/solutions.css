@@ -1,9 +1,32 @@
 /* Internal /solutions/ pages. Builds on brand.css tokens; loaded only by those pages. */
+.pii-title {
+  font-size: clamp(40px, 5vw, 64px);
+}
+.pii-grid {
+  display: grid;
+  gap: 24px 48px;
+  align-items: start;
+  margin-top: 12px;
+}
+@media (min-width: 900px) {
+  .pii-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.pii-grid h2 {
+  margin-top: 0;
+}
+.pii-files .table-scroll {
+  margin-top: 0;
+}
+.pii-files table {
+  min-width: 0;
+}
 .upload {
   display: grid;
   gap: 18px;
   max-width: 560px;
-  margin: 20px 0 8px;
+  margin: 0;
 }
 .upload input[type="file"] {
   width: 100%;
